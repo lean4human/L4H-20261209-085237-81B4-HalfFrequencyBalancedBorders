@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty forbidden word is excluded. Both one-letter words and all two-letter words remain in the domain.",
+      "clause": "nonempty-binary-word",
+      "conclusion": "The body of the target states the same convergence and border-balance equivalence for every word in that domain.",
+      "definitions": "Lists are ordered finite words, with false representing 0 and true representing 1. Nonempty lists have positive length.",
+      "dependencies": "Mathlib List and Bool supply the finite-word representation and the equality and nonemptiness tests.",
+      "hypotheses": "The sole outer hypothesis is w ≠ []. It permits both constant words and words of any positive length.",
+      "nonvacuity": "The words 0, 1 and 01 are admissible, so the domain includes both balanced-border and unbalanced-border inputs.",
+      "quantifiers": "The outer quantifier ranges over every finite Boolean list, with the implication restricting the assertion to nonempty lists.",
+      "scope_and_credit": "Bóna, Maga and Richey define the domain in the opening of §2 on p. 3, then use it in Conjecture 6.1 on p. 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n shorter than w all binary words qualify. At the same length the forbidden word itself is the only excluded word.",
+      "clause": "contiguous-factor-avoidance",
+      "conclusion": "The members of bmrAvoidingWords w n are precisely the words in the paper's Ωₙʷ for every positive length n.",
+      "definitions": "List.ofFn represents each coordinate function as its ordered list, and List.IsInfix means u can be written as a list followed by w followed by a list.",
+      "dependencies": "The construction uses Fin n, List.ofFn, Finset.univ, Finset.image, Finset.filter and the decidable List.IsInfix relation.",
+      "hypotheses": "Exactly one contiguous forbidden factor is tested. Applying Finset.filter after the image retains exactly those lists that avoid it.",
+      "nonvacuity": "The constant word of length n using the bit opposite the first bit of w cannot contain w, so the finset is nonempty.",
+      "quantifiers": "For a fixed forbidden word w and each positive length n, the finset ranges over all length-n Boolean words.",
+      "scope_and_credit": "This is Definition 2.1, equation (2.1), on p. 3 of the fixed paper. The same encoding appears in upstream ForbiddenWordCounting.omega.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean assigns the zero-length quotient the value zero by total real division. This single term has no effect on convergence along atTop.",
+      "clause": "average-proportion-of-ones",
+      "conclusion": "The quotient is the expected proportion of ones under the uniform measure on length-n words avoiding w.",
+      "definitions": "List.count true gives the number of ones. The sum and both denominator factors are evaluated as real numbers.",
+      "dependencies": "The expression uses the preceding avoidance finset, Finset.card and sum, List.count and the natural-to-real coercion.",
+      "hypotheses": "At positive length the denominator is positive because the avoidance finset contains at least one constant word.",
+      "nonvacuity": "Forbidding 0 leaves only the all-one word at each positive length, giving numerator n and denominator n.",
+      "quantifiers": "For each allowed w and every positive length n, the sum uses each distinct avoiding word once.",
+      "scope_and_credit": "Definition 2.4, pp. 3–4, equation (2.4), gives this average. Definition 2.5 on p. 4 gives the separate first-hit statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-letter word the whole word is the only border. Empty lists are excluded and the length of w is permitted.",
+      "clause": "all-nonempty-borders",
+      "conclusion": "The Lean implication ranges over exactly the members of the paper's self-border set B(w,w).",
+      "definitions": "List.IsPrefix and List.IsSuffix mean that b occurs at the beginning and at the end of w, respectively.",
+      "dependencies": "The three tests use ordinary list equality, List.IsPrefix and List.IsSuffix in Mathlib.",
+      "hypotheses": "The conjunction requires nonemptiness and both list relations. Their reflexivity includes w as its own border.",
+      "nonvacuity": "Every allowed word has itself as a border. For example, 00 also has the proper nonempty border 0.",
+      "quantifiers": "For each allowed w the implication applies to every Boolean list b satisfying all three border conditions.",
+      "scope_and_credit": "Definition 2.6, equation (2.9), on p. 4 takes the two word arguments equal and includes the index j = |w|.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every odd-length border fails balance. An even-length forbidden word can still have an unbalanced proper border, as 1001 does at the border 1.",
+      "clause": "balanced-borders",
+      "conclusion": "bmrBalancedBorders w is exactly the predicate in Definition 3.2, with the two sides of its arithmetic equation interchanged.",
+      "definitions": "The length of b is the sum of its zero and one counts, so twice its one count equals its length exactly when the two counts agree.",
+      "dependencies": "List.count true and List.length take natural values, so the balance equation uses exact natural arithmetic.",
+      "hypotheses": "The balance equation applies under all three border conditions, including when the border is the whole forbidden word.",
+      "nonvacuity": "The word 01 has only itself as a nonempty border and satisfies balance. The word 00 fails balance already at its border 0.",
+      "quantifiers": "The balance equation is required for every nonempty border b of the fixed forbidden word.",
+      "scope_and_credit": "Definition 3.2 on p. 9 gives the balance equation, with B(w,w) supplied by Definition 2.6 on p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement covers all short words. For 0 and 1 the average is respectively one or zero at positive lengths, and each has an unbalanced border.",
+      "clause": "half-limit-equivalence",
+      "conclusion": "The forward implication requires every border to be balanced when the average tends to one half. The reverse implication gives convergence to one half from border balance.",
+      "definitions": "Tendsto with the atTop filter and the real neighbourhood of one half represents equality of the limiting average to one half.",
+      "dependencies": "The frozen target uses Mathlib filters and the three local definitions. Their unfolded forms match the upstream claim at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "hypotheses": "There is no separate limit-existence or entropy hypothesis. The positive-length sequence and its extension at zero have the same tail.",
+      "nonvacuity": "The word 01 has balanced borders and exact average one half for every positive length, as follows from the coefficient symmetry in Proposition 3.3.",
+      "quantifiers": "For each nonempty w, the same sequence of finite averages is tested for convergence along the natural numbers tending to infinity.",
+      "scope_and_credit": "Conjecture 6.1, first sentence, p. 20, is by Bóna, Maga and Richey. Proposition 3.3 gives sufficiency, and Theorem 3.5 with bit symmetry handles one-sided imbalance. TrureTuring's pinned result proves both implications. The second sentence is the separate first-hit conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "12fe1d17422d04b6724ec0f65532d3c6b4014d6da1a787f59a7f97dc53f7eeae",
+  "repository": "lean4human/L4H-20261209-085237-81B4-HalfFrequencyBalancedBorders",
+  "reviewer_operation": "site-review-F5x2QPLCOwEzWdFYb88jixKnCzdbKRgQ7A2LDBZsnDs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening of §2 and Definitions 2.1, 2.4, 2.6 and 3.2 account for every domain, finset, average and border test in the frozen README and Lean target. The quantified equivalence matches the first sentence of Conjecture 6.1 on p. 20. The paper defines the limiting frequency as the limit of these averages, so convergence to one half is its literal meaning, and extending the sequence at zero leaves its convergence unchanged. Reflexive prefix and suffix relations include the entire forbidden word and the nonempty condition excludes the empty border. The second sentence refers to the independent qʷ statistic of Definition 2.5. The three paper authors receive credit for the conjecture and Proposition 3.3 and Theorem 3.5 for their partial results. TrureTuring's pinned result addresses both implications of the frozen first sentence over the same domain.",
+  "source_digest": "3a76817d733917d85135df849659d383644c42e545ac9e1d7fa409f8f8341b6e",
+  "target_id": "proposition"
+}

@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $w$ be a nonempty finite word over $\\{0,1\\}$.",
+      "id": "nonempty-binary-word",
+      "lean_fragment": "∀ w : List Bool, w ≠ [] →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $\\Omega_n^w$ be the set of binary words of length $n$ that do not contain $w$ as a contiguous factor.",
+      "id": "contiguous-factor-avoidance",
+      "lean_fragment": "((Finset.univ : Finset (Fin n → Bool)).image List.ofFn).filter fun u => ¬ w <:+: u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $|u|_1$ for the number of ones in $u$ and define\n$$\\rho_n^w=\\frac{\\sum_{u\\in\\Omega_n^w}|u|_1}{n|\\Omega_n^w|}.$$",
+      "id": "average-proportion-of-ones",
+      "lean_fragment": "  (∑ u ∈ bmrAvoidingWords w n, (u.count true : ℝ)) /\n    ((n : ℝ) * (bmrAvoidingWords w n).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A border of $w$ is a nonempty prefix that is also a suffix of $w$. This includes $w$ itself.",
+      "id": "all-nonempty-borders",
+      "lean_fragment": "∀ b : List Bool, (b ≠ [] ∧ b <+: w ∧ b <:+ w) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A border $b$ is balanced if $2|b|_1=|b|$. Write $\\mathcal B(w,w)$ for the set of borders of $w$.",
+      "id": "balanced-borders",
+      "lean_fragment": "∀ b : List Bool, (b ≠ [] ∧ b <+: w ∧ b <:+ w) → 2 * b.count true = b.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true for every such $w$ that\n$$\\lim_{n\\to\\infty}\\rho_n^w=\\frac12\\quad\\Longleftrightarrow\\quad\\forall b\\in\\mathcal B(w,w),\\ 2|b|_1=|b|.$$",
+      "id": "half-limit-equivalence",
+      "lean_fragment": "  ∀ w : List Bool, w ≠ [] →\n    (Tendsto (bmrRho w) atTop (𝓝 (1 / 2 : ℝ)) ↔ bmrBalancedBorders w)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d2c4305ec307d3b3e51346595118c7638741983a",
+  "reading": {
+    "en": {
+      "contribution": "The proposition characterizes convergence to one half for every nonempty binary forbidden word. The remaining direction in the paper asks whether border imbalances of opposite signs can cancel in the limiting average.",
+      "credit": "Miklós Bóna, Balázs Maga and Jacob Richey state Conjecture 6.1 in arXiv:2606.06655v2. Their Proposition 3.3 proves sufficiency and Theorem 3.5 treats one-sided border imbalance, with bit symmetry covering the opposite sign. TrureTuring proves the first sentence in BonaMagaRicheyHalfFrequency.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Forbidding a single binary word changes the average density of ones in long uniformly sampled avoiding words. The border structure gives a criterion for retaining density one half.",
+      "statement": "Let $w$ be a nonempty finite word over $\\{0,1\\}$. For each integer $n\\ge 1$, let $\\Omega_n^w$ be the set of binary words of length $n$ that do not contain $w$ as a contiguous factor. Write $|u|_1$ for the number of ones in $u$ and define\n$$\\rho_n^w=\\frac{\\sum_{u\\in\\Omega_n^w}|u|_1}{n|\\Omega_n^w|}.$$\n\nA border of $w$ is a nonempty prefix that is also a suffix of $w$. This includes $w$ itself. A border $b$ is balanced if $2|b|_1=|b|$. Write $\\mathcal B(w,w)$ for the set of borders of $w$.\n\nIs it true for every such $w$ that\n$$\\lim_{n\\to\\infty}\\rho_n^w=\\frac12\\quad\\Longleftrightarrow\\quad\\forall b\\in\\mathcal B(w,w),\\ 2|b|_1=|b|.$$",
+      "title": "Half limiting letter frequency and balanced borders (Bóna–Maga–Richey, Conjecture 6.1, first sentence)"
+    },
+    "zh": {
+      "contribution": "命题对每个非空二进制禁词刻画平均频率趋于一半的条件。论文尚待证明的方向涉及不同边界的相反偏向能否在极限中相互抵消。",
+      "credit": "Miklós Bóna、Balázs Maga 与 Jacob Richey 在 arXiv:2606.06655v2 提出猜想 6.1。命题 3.3 证明充分性，定理 3.5 结合交换 0 和 1 的对称性处理边界偏向同侧的情形。TrureTuring 固定提交 837f9c718ae0607cf45876459311ba4677717d22 中的 BonaMagaRicheyHalfFrequency.result 证明第一句的两个方向。",
+      "motivation": "均匀选取不含指定连续因子的长二进制词时，禁词可能改变字母 1 的平均频率。禁词的边界结构可以刻画极限仍为一半的情况。",
+      "statement": "设 $w$ 是字母表 $\\{0,1\\}$ 上的非空有限词。对每个整数 $n\\ge 1$，令 $\\Omega_n^w$ 为由长度为 $n$、且不含连续因子 $w$ 的二进制词构成的集合。记 $|u|_1$ 为 $u$ 中 1 的个数，并定义\n$$\\rho_n^w=\\frac{\\sum_{u\\in\\Omega_n^w}|u|_1}{n|\\Omega_n^w|}.$$\n\n$w$ 的边界指既是 $w$ 的前缀又是 $w$ 的后缀的非空词，其中包括 $w$ 自身。若 $2|b|_1=|b|$，则称边界 $b$ 平衡。记 $w$ 的边界集合为 $\\mathcal B(w,w)$。\n\n对每个这样的 $w$，是否都有\n$$\\lim_{n\\to\\infty}\\rho_n^w=\\frac12\\quad\\Longleftrightarrow\\quad \\forall b\\in\\mathcal B(w,w),\\ 2|b|_1=|b|.$$",
+      "title": "字母极限频率为一半与平衡边界（Bóna–Maga–Richey 猜想 6.1 第一句）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-085237-81B4-HalfFrequencyBalancedBorders",
+  "review_scope": {
+    "boundary_cases": "For each positive length a constant word avoids w. The zero quotient is irrelevant to atTop. Every allowed w is its own border, and both singleton words and all two-letter words are admitted.",
+    "correspondence": {
+      "conclusion": "For every allowed forbidden word, the finite averages tend to one half if and only if each of its nonempty borders is balanced.",
+      "correspondence": "List Bool represents binary words and List.IsInfix tests contiguous factors. The real quotient uses the same sum and normalization, and Tendsto expresses the limiting equality. The border test combines nonemptiness, prefix and suffix and applies the exact natural balance equation.",
+      "definitions": "Section 2 p. 3 gives the binary positive-length word domain. Definitions 2.1, 2.4 and 2.6 on pp. 3–4 define avoidance, the finite average and borders. Definition 3.2 on p. 9 defines balance.",
+      "hypotheses": "Each forbidden word is a single nonempty finite binary word. At each positive sample length the avoidance set has a positive cardinality.",
+      "reviewer": "site-review-F5x2QPLCOwEzWdFYb88jixKnCzdbKRgQ7A2LDBZsnDs",
+      "scope": "The target covers the first sentence of Conjecture 6.1. The second sentence concerns qʷ, the expected proportion through the first hit of w, defined on p. 4. General convergence of the avoidance averages is asserted after Definition 2.4 and is outside the frozen proposition.",
+      "source_statement": "Bóna, Maga and Richey, arXiv:2606.06655v2, §6, Conjecture 6.1, first sentence, p. 20. The paper asserts that the limiting avoidance frequency is one half exactly for words with balanced borders."
+    },
+    "dependencies": "The target imports Mathlib and defines its own avoidance finset, arithmetic average and border predicate. The proposed proof imports the fixed TrureTuring module whose claim unfolds to the frozen proposition.",
+    "domains": "Nonempty finite binary words, positive sample lengths with a harmless extension to zero in Lean, real frequencies, and all nonempty self-borders.",
+    "nonvacuity": "The forbidden word 01 satisfies both sides, and each of 0 and 1 fails both. The avoidance finset is nonempty at every positive length.",
+    "preparer": "site-publication-d2c4305ec307d3b3e51346595118c7638741983a",
+    "reviewer": "site-review-F5x2QPLCOwEzWdFYb88jixKnCzdbKRgQ7A2LDBZsnDs",
+    "source_sha256": "3a76817d733917d85135df849659d383644c42e545ac9e1d7fa409f8f8341b6e",
+    "target_digest": "01b3a8d34e1c46bba051032097976a6ab9b1c78e26c69c5f0935d7d573f666e6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Miklós Bóna",
+      "Balázs Maga",
+      "Jacob Richey"
+    ],
+    "locator": "§6, Conjecture 6.1, first sentence (printed p. 20). See Definitions 2.1, 2.4, 2.6 and 3.2 (pp. 3–4 and 9).",
+    "path": "README.md",
+    "prior_credit": "Bóna, Maga and Richey prove that balanced borders imply half frequency in Proposition 3.3. Their Theorem 3.5 and its bit-flipped version rule out half frequency when all borders are biased in the same weak direction and at least one is strictly biased.",
+    "revision": "d2c4305ec307d3b3e51346595118c7638741983a",
+    "sha256": "3a76817d733917d85135df849659d383644c42e545ac9e1d7fa409f8f8341b6e"
+  },
+  "source_digest": "3a76817d733917d85135df849659d383644c42e545ac9e1d7fa409f8f8341b6e",
+  "sources": {
+    "README.md": {
+      "sha256": "3a76817d733917d85135df849659d383644c42e545ac9e1d7fa409f8f8341b6e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Finset\nopen scoped Topology\n\n/-- Length-`n` binary words that avoid `w` as a contiguous factor. -/\ndef bmrAvoidingWords (w : List Bool) (n : ℕ) : Finset (List Bool) :=\n  ((Finset.univ : Finset (Fin n → Bool)).image List.ofFn).filter fun u => ¬ w <:+: u\n\n/-- Average proportion of ones among the length-`n` words avoiding `w`. -/\nnoncomputable def bmrRho (w : List Bool) (n : ℕ) : ℝ :=\n  (∑ u ∈ bmrAvoidingWords w n, (u.count true : ℝ)) /\n    ((n : ℝ) * (bmrAvoidingWords w n).card)\n\n/-- Every nonempty prefix that is also a suffix has equally many zeros and ones. -/\ndef bmrBalancedBorders (w : List Bool) : Prop :=\n  ∀ b : List Bool, (b ≠ [] ∧ b <+: w ∧ b <:+ w) → 2 * b.count true = b.length\n\n/-- Bóna–Maga–Richey, Conjecture 6.1, first sentence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ w : List Bool, w ≠ [] →\n    (Tendsto (bmrRho w) atTop (𝓝 (1 / 2 : ℝ)) ↔ bmrBalancedBorders w)\n",
+    "state": "preparing",
+    "target_digest": "01b3a8d34e1c46bba051032097976a6ab9b1c78e26c69c5f0935d7d573f666e6"
+  },
+  "target_id": "proposition"
+}

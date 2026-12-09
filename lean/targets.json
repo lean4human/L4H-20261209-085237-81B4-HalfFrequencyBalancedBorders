@@ -24,6 +24,30 @@
           "value": "该等价命题刻画禁止一个二进制词后，1 的极限频率仍为一半的情形。必要性涉及不同边界的偏向是否可能互相抵消。"
         }
       },
+      "review": {
+        "boundary_cases": "For each positive length a constant word avoids w. The zero quotient is irrelevant to atTop. Every allowed w is its own border, and both singleton words and all two-letter words are admitted.",
+        "correspondence": {
+          "conclusion": "For every allowed forbidden word, the finite averages tend to one half if and only if each of its nonempty borders is balanced.",
+          "correspondence": "List Bool represents binary words and List.IsInfix tests contiguous factors. The real quotient uses the same sum and normalization, and Tendsto expresses the limiting equality. The border test combines nonemptiness, prefix and suffix and applies the exact natural balance equation.",
+          "definitions": "Section 2 p. 3 gives the binary positive-length word domain. Definitions 2.1, 2.4 and 2.6 on pp. 3–4 define avoidance, the finite average and borders. Definition 3.2 on p. 9 defines balance.",
+          "hypotheses": "Each forbidden word is a single nonempty finite binary word. At each positive sample length the avoidance set has a positive cardinality.",
+          "reviewer": "site-review-F5x2QPLCOwEzWdFYb88jixKnCzdbKRgQ7A2LDBZsnDs",
+          "scope": "The target covers the first sentence of Conjecture 6.1. The second sentence concerns qʷ, the expected proportion through the first hit of w, defined on p. 4. General convergence of the avoidance averages is asserted after Definition 2.4 and is outside the frozen proposition.",
+          "source_statement": "Bóna, Maga and Richey, arXiv:2606.06655v2, §6, Conjecture 6.1, first sentence, p. 20. The paper asserts that the limiting avoidance frequency is one half exactly for words with balanced borders."
+        },
+        "dependencies": "The target imports Mathlib and defines its own avoidance finset, arithmetic average and border predicate. The proposed proof imports the fixed TrureTuring module whose claim unfolds to the frozen proposition.",
+        "domains": "Nonempty finite binary words, positive sample lengths with a harmless extension to zero in Lean, real frequencies, and all nonempty self-borders.",
+        "evidence": {
+          "audit_sha256": "8093e5c51d50d9a79c66c17d159e1683f11dbd8e9730c93e21e2c4a71b5b5ca9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "12fe1d17422d04b6724ec0f65532d3c6b4014d6da1a787f59a7f97dc53f7eeae"
+        },
+        "nonvacuity": "The forbidden word 01 satisfies both sides, and each of 0 and 1 fails both. The avoidance finset is nonempty at every positive length.",
+        "preparer": "site-publication-d2c4305ec307d3b3e51346595118c7638741983a",
+        "reviewer": "site-review-F5x2QPLCOwEzWdFYb88jixKnCzdbKRgQ7A2LDBZsnDs",
+        "source_sha256": "3a76817d733917d85135df849659d383644c42e545ac9e1d7fa409f8f8341b6e",
+        "target_digest": "01b3a8d34e1c46bba051032097976a6ab9b1c78e26c69c5f0935d7d573f666e6"
+      },
       "source": {
         "authors": [
           "Miklós Bóna",
@@ -36,7 +60,7 @@
         "revision": "d2c4305ec307d3b3e51346595118c7638741983a",
         "sha256": "3a76817d733917d85135df849659d383644c42e545ac9e1d7fa409f8f8341b6e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "01b3a8d34e1c46bba051032097976a6ab9b1c78e26c69c5f0935d7d573f666e6"
     }
   }
