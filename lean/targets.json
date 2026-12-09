@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-085237-81B4-HalfFrequencyBalancedBorders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $w$ be a nonempty finite word over $\\{0,1\\}$. For each integer $n\\ge 1$, let $\\Omega_n^w$ be the set of binary words of length $n$ that do not contain $w$ as a contiguous factor. Write $|u|_1$ for the number of ones in $u$ and define\n$$\\rho_n^w=\\frac{\\sum_{u\\in\\Omega_n^w}|u|_1}{n|\\Omega_n^w|}.$$\n\nA border of $w$ is a nonempty prefix that is also a suffix of $w$. This includes $w$ itself. A border $b$ is balanced if $2|b|_1=|b|$. Write $\\mathcal B(w,w)$ for the set of borders of $w$.\n\nIs it true for every such $w$ that\n$$\\lim_{n\\to\\infty}\\rho_n^w=\\frac12\\quad\\Longleftrightarrow\\quad\\forall b\\in\\mathcal B(w,w),\\ 2|b|_1=|b|.$$",
+          "title": "Half limiting letter frequency and balanced borders (Bóna–Maga–Richey, Conjecture 6.1, first sentence)",
+          "value": "The equivalence characterizes exactly when forbidding one binary word leaves the asymptotic density of ones at one half. Its necessity asks whether biases from different borders can cancel."
+        },
+        "zh": {
+          "statement": "设 $w$ 是字母表 $\\{0,1\\}$ 上的非空有限词。对每个整数 $n\\ge 1$，令 $\\Omega_n^w$ 为由长度为 $n$、且不含连续因子 $w$ 的二进制词构成的集合。记 $|u|_1$ 为 $u$ 中 1 的个数，并定义\n$$\\rho_n^w=\\frac{\\sum_{u\\in\\Omega_n^w}|u|_1}{n|\\Omega_n^w|}.$$\n\n$w$ 的边界指既是 $w$ 的前缀又是 $w$ 的后缀的非空词，其中包括 $w$ 自身。若 $2|b|_1=|b|$，则称边界 $b$ 平衡。记 $w$ 的边界集合为 $\\mathcal B(w,w)$。\n\n对每个这样的 $w$，是否都有\n$$\\lim_{n\\to\\infty}\\rho_n^w=\\frac12\\quad\\Longleftrightarrow\\quad \\forall b\\in\\mathcal B(w,w),\\ 2|b|_1=|b|.$$",
+          "title": "字母极限频率为一半与平衡边界（Bóna–Maga–Richey 猜想 6.1 第一句）",
+          "value": "该等价命题刻画禁止一个二进制词后，1 的极限频率仍为一半的情形。必要性涉及不同边界的偏向是否可能互相抵消。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Miklós Bóna",
+          "Balázs Maga",
+          "Jacob Richey"
+        ],
+        "locator": "§6, Conjecture 6.1, first sentence (printed p. 20). See Definitions 2.1, 2.4, 2.6 and 3.2 (pp. 3–4 and 9).",
+        "path": "README.md",
+        "prior_credit": "Bóna, Maga and Richey prove that balanced borders imply half frequency in Proposition 3.3. Their Theorem 3.5 and its bit-flipped version rule out half frequency when all borders are biased in the same weak direction and at least one is strictly biased.",
+        "revision": "d2c4305ec307d3b3e51346595118c7638741983a",
+        "sha256": "3a76817d733917d85135df849659d383644c42e545ac9e1d7fa409f8f8341b6e"
+      },
+      "state": "preparing",
+      "target_digest": "01b3a8d34e1c46bba051032097976a6ab9b1c78e26c69c5f0935d7d573f666e6"
+    }
+  }
 }
